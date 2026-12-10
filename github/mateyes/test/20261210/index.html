@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>第16届中国航展 · 蓝天上的中国故事</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0b1f3a;font-family:-apple-system,"Microsoft YaHei",sans-serif}
+.deck{display:flex;flex-direction:column;align-items:center;padding:12px 0 40px;gap:12px}
+.slide{width:100%;max-width:480px;border-radius:6px;box-shadow:0 2px 18px rgba(0,0,0,.45);background:#fff;display:block}
+.header{position:sticky;top:0;z-index:9;background:rgba(11,31,58,.92);padding:12px 16px;backdrop-filter:blur(6px);display:flex;justify-content:space-between;align-items:center}
+.header h1{font-size:15px;color:#ffb347;font-weight:700}
+.header .meta{font-size:11px;color:#9ec5ff}
+.progress{position:fixed;right:10px;bottom:24px;z-index:9;background:rgba(255,107,53,.92);color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;box-shadow:0 3px 12px rgba(255,107,53,.5);transition:opacity .3s}
+.progress.hide{opacity:0}
+.footer{text-align:center;padding:20px}
+</style></head><body>
+<div class="header"><h1>第16届中国航展 · 蓝天上的中国故事</h1><span class="meta">2026.12.10</span></div>
+<div class="deck" id="deck">
+  <img class="slide" src="01_封面.png" alt="" loading="lazy">
+  <img class="slide" src="02_为什么今天刷爆热搜.png" alt="" loading="lazy">
+  <img class="slide" src="03_歼-35A_·_“云龙”.png" alt="" loading="lazy">
+  <img class="slide" src="04_五代机为什么不比速度？.png" alt="" loading="lazy">
+  <img class="slide" src="05_运-20B换装“中国心”.png" alt="" loading="lazy">
+  <img class="slide" src="06_大涵道比发动机难在哪？.png" alt="" loading="lazy">
+  <img class="slide" src="07_歼-20A_飞行首秀.png" alt="" loading="lazy">
+  <img class="slide" src="08_黄炳新：我飞了一辈子仿制.png" alt="" loading="lazy">
+  <img class="slide" src="09_从“飞豹”到“云龙”.png" alt="" loading="lazy">
+</div>
+<div class="progress" id="progress">1 / 9</div>
+<div class="footer"></div>
+<script>
+const slides=document.querySelectorAll('.slide');const prog=document.getElementById('progress');let t;
+function up(){const h=window.innerHeight;let idx=0;slides.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top+r.height/2<h*0.7)idx=i+1});prog.textContent=idx+' / '+slides.length;prog.classList.remove('hide');clearTimeout(t);t=setTimeout(()=>prog.classList.add('hide'),1500)}
+window.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);up();
+</script></body></html>
